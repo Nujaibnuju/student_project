@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 30px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Header */
+th {
+    background-color: #0d6efd;
+    color: white;
+    padding: 14px;
+    text-align: center;
+}
+
+/* Table cells */
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Row hover */
+tr:hover {
+    background-color: #f1f5ff;
+}
+
+/* Images */
+img {
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid #ddd;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+    img {
+        width: 70px;
+        height: 70px;
+    }
+}
+    </style>
+</head>
+<body>
+    <table>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Place</th>
+            <th>Number</th>
+            <th>Image</th>
+            <th>Department</th>
+            <th>Delete</th>
+            
+        </tr>
+        {% for l in students %}
+        <tr>
+            <td>{{ l.id }}</td>
+            <td>{{ l.name }}</td>
+            <td>{{ l.age }}</td>
+            <td>{{ l.gender }}</td>
+            <td>{{ l.place }}</td>
+            <td>{{ l.phone }}</td>
+            <td>
+    {% if l.img %}
+        <img src="{{ l.img.url }}" width="100" height="100">
+    {% else %}
+        No Image
+    {% endif %}
+    <td>
+        <a href="{% url 'student_edit' l.id %}">Edit</a>
+    </td>
+</td>
+            <td>{{ l.department.name }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

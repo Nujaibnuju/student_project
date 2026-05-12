@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+
+form {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    width: 350px;
+}
+
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+
+button:hover {
+    background-color: #45a049;
+}
+    </style>
+</head>
+<body>
+
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <input type="text" name="name" value="{{ student.name }}" placeholder="Name">
+        <br>
+
+        <input type="number" name="age" value="{{ student.age }}" placeholder="Age">
+        <br>
+
+        <input type="text" name="gender" value="{{ student.gender }}" placeholder="Gender">
+        <br>
+
+        <input type="text" name="place" value="{{ student.place }}" placeholder="Place">
+        <br>
+
+        <input type="number" name="phone" value="{{ student.phone }}" placeholder="Phone">
+        <br>
+
+        <input type="file" name="image" placeholder="Image">
+        <br>
+
+        <select name="department">
+            {% for s in student_all %}
+            <option value="{{ s.id }}">
+                {{ s.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <br>
+        <button type="submit">Update</button>
+    </form>
+
+</body>
+</html>

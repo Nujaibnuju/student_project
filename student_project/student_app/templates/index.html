@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Navbar */
+.navbar {
+    background-color: #0d6efd;
+    padding: 15px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Container */
+.container {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Logo */
+.navbar-brand {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Right side buttons */
+.ms-auto {
+    display: flex;
+    gap: 10px;
+}
+
+/* Common button style */
+.btn {
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* White buttons */
+.btn-light {
+    background-color: white;
+    color: black;
+}
+
+/* Logout red button */
+.btn-danger {
+    background-color: red;
+    color: white;
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="#">
+            Mentor Dashboard
+        </a>
+
+        <div class="ms-auto d-flex gap-2">
+            <a href="{% url 'add_student' %}" class="btn btn-light">Add</a>
+            <a href="{% url 'student_list' %}" class="btn btn-light">List</a>
+            <a href="#" class="btn btn-light">Profile</a>
+            <a href="#" class="btn btn-danger">Logout</a>
+        </div>
+
+    </div>
+</nav>
+</body>
+</html>

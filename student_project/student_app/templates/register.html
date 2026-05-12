@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+
+form {
+    background: white;
+    padding: 35px;
+    width: 350px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+
+label {
+    font-weight: bold;
+    color: #444;
+    display: block;
+    margin-bottom: 6px;
+}
+
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+
+input:focus,
+select:focus {
+    border-color: #4CAF50;
+}
+
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+
+button:hover {
+    background: #45a049;
+}
+
+
+p {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 10px;
+}
+    </style>
+</head>
+<body>
+    <form action="" method="post">
+        {% csrf_token %}
+        <label for="">Username</label>
+        <input type="text" name="username">
+        <br>
+        <label for="">Email</label>
+        <input type="email" name="email">
+        <br>
+        <label for="">Password</label>
+        <input type="password" name="password">
+        <br>
+        <select name="role">
+            <option value="mentor">Mentor</option>
+            <option value="student">Student</option>
+        </select>
+        <br>
+        <button type="submit">Register</button>
+
+        {% if msg %}
+
+            <p style="color: red;">{{ msg }}</p>
+
+        {% endif %}
+
+
+        {% if sucsess %}
+
+            <p style="color: green;">{{ sucsess }}</p>
+        {% endif %}
+
+        <p>
+    Already have an account?
+    <a href="{% url 'get_login' %}">Login</a>
+</p>
+    </form>
+</body>
+</html>
