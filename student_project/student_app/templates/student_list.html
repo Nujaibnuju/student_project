@@ -78,7 +78,7 @@ img {
             <th>Number</th>
             <th>Image</th>
             <th>Department</th>
-            <th>Delete</th>
+            <th>Edit</th>
             
         </tr>
         {% for l in students %}
@@ -95,11 +95,12 @@ img {
     {% else %}
         No Image
     {% endif %}
+    <td>{{ l.department.name }}</td>
     <td>
         <a href="{% url 'student_edit' l.id %}">Edit</a>
     </td>
 </td>
-            <td>{{ l.department.name }}</td>
+            
         </tr>
         {% endfor %}
     </table>

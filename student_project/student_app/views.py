@@ -258,6 +258,11 @@ def student_edit(request, id):
         'student_all':student_all,
         })
 
+def student_delete(request, id):
+
+    student = Student.objects.get(id=id)
+
+    return redirect('')
 
 
 
